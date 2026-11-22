@@ -1,3 +1,7 @@
+.contentNormalPadding {
+    --padding-bottom: calc(60px + env(safe-area-inset-bottom));
+}
+
 ion-content.background-overlay {
     // Evita que el escalado del blur genere scroll horizontal fantasma
     overflow: hidden;

@@ -10,7 +10,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="background-overlay"
+<ion-content class="background-overlay contentNormalPadding"
   [fullscreen]="true"
   [style.--background]="'url(' + msgSelected.image + ') no-repeat center center / cover'"
 >
@@ -143,10 +143,11 @@
     </ion-card-content>
     }
   </ion-card>
+
   <div style="margin: 5px 20px;">
     @if (msgSelected.questions) {
     <h2 class="boldText" style="margin-top: 30px">Mensaje:</h2>
-     <div class="markdown-content" [innerHTML]="htmlContent"></div>
+      <div class="markdown-content" [innerHTML]="htmlContent"></div>
     } @if (verses && verses.length) {
     <h2 class="boldText">Versículos:</h2>
   
