@@ -141,6 +141,18 @@ ion-loading.custom-loading {
     }
 }
 
+ion-infinite-scroll-content {
+    --color: #ffffff;
+
+    .infinite-loading-text {
+        color: #ffffff !important; 
+    }
+
+    .infinite-loading-spinner ion-spinner {
+        color: #ffffff !important;
+    }
+}
+
 body.light-theme {
     .custom-loading {
         .loading-content {
