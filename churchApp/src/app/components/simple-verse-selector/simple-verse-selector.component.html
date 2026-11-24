@@ -25,107 +25,121 @@
 
 } @else {
 
-<!-- CHAPTER SELECTOR -->
-@if (selectedChapter === 0) {
-<ion-header [translucent]="true" mode="ios">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="selectedBook = undefined">
-        <ion-icon name="arrow-back" color="dark"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+  <!-- CHAPTER SELECTOR -->
+  @if (selectedChapter === 0) {
+    <ion-header [translucent]="true" mode="ios">
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <ion-button (click)="selectedBook = undefined">
+            <ion-icon name="arrow-back" color="dark"></ion-icon>
+          </ion-button>
+        </ion-buttons>
 
-    <ion-title>Capítulo:</ion-title>
-  </ion-toolbar>
+        <ion-title>Capítulo:</ion-title>
+      </ion-toolbar>
 
-  <ion-toolbar>
-    <div class="badgeLayout">
-      <ion-badge>{{selectedBook.name}}</ion-badge>
-    </div>
-  </ion-toolbar>
-</ion-header>
+      <ion-toolbar>
+        <div class="badgeLayout">
+          <ion-badge>{{selectedBook.name}}</ion-badge>
+        </div>
+      </ion-toolbar>
+    </ion-header>
 
-<ion-content>
-  <ion-list>
-    @for (i of generateRange(0, chapters); track $index) {
-    <ion-item (click)="selectChapter(i)">{{i}}</ion-item>
+    <ion-content>
+      <ion-list class="ion-justify-content-center">
+        <ion-row style="margin-left: 6px;">
+          @for (i of generateRange(0, chapters); track $index) {
+            <ion-col size="2" sizeLg="1" class="numericCol"
+              (click)="selectChapter(i)">
+              <span>{{i}}</span>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-list>
+    </ion-content>
+
+  } @else {
+
+    @if (selectedVerse === 0) {
+
+      <!-- VERSE SELECTOR -->
+      <ion-header [translucent]="true" mode="ios">
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="selectedChapter = 0">
+              <ion-icon name="arrow-back" color="dark"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+
+          <ion-title>Versículo:</ion-title>
+
+          @if (justVerse) {
+            <ion-buttons slot="end">
+              <ion-button (click)="chooseVerse(true)">
+                Saltar
+              </ion-button>
+            </ion-buttons>
+          }
+        </ion-toolbar>
+
+        <ion-toolbar>
+          <div class="badgeLayout">
+            <ion-badge>{{selectedBook.name}} {{selectedChapter}}</ion-badge>
+          </div>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <ion-list class="ion-justify-content-center">
+          <ion-row style="margin-left: 6px;">
+            @for (i of generateRange(0, chapterVerses); track $index) {
+              <ion-col size="2" sizeLg="1" class="numericCol"
+              (click)="selectVerse(i)">
+                <span>{{i}}</span>
+              </ion-col>
+            }
+          </ion-row>
+        </ion-list>
+      </ion-content>
+
+    } @else {
+
+      <!-- VERSE RANGE SELECTOR -->
+      <ion-header [translucent]="true" mode="ios">
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="selectedVerse = 0">
+              <ion-icon name="arrow-back" color="dark"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+
+          <ion-title>Rango:</ion-title>
+
+          <ion-buttons slot="end">
+            <ion-button (click)="chooseVerse()">
+              Saltar
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+
+        <ion-toolbar>
+          <div class="badgeLayout">
+            <ion-badge>{{selectedBook.name}} {{selectedChapter}}:{{selectedVerse}}</ion-badge>
+          </div>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <ion-list class="ion-justify-content-center">
+          <ion-row style="margin-left: 6px;">
+            @for (i of generateRange(selectedVerse, chapterVerses); track $index) {
+              <ion-col size="2" sizeLg="1" class="numericCol" (click)="selectRange(i)">
+                <span>{{i}}</span>
+              </ion-col>
+            }
+          </ion-row>
+        </ion-list>
+      </ion-content>
     }
-  </ion-list>
-</ion-content>
-
-} @else {
-
-@if (selectedVerse === 0) {
-
-  <!-- VERSE SELECTOR -->
-<ion-header [translucent]="true" mode="ios">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="selectedChapter = 0">
-        <ion-icon name="arrow-back" color="dark"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <ion-title>Versículo:</ion-title>
-
-    @if (justVerse) {
-      <ion-buttons slot="end">
-        <ion-button (click)="chooseVerse(true)">
-          Saltar
-        </ion-button>
-      </ion-buttons>
-    }
-  </ion-toolbar>
-
-  <ion-toolbar>
-    <div class="badgeLayout">
-      <ion-badge>{{selectedBook.name}} {{selectedChapter}}</ion-badge>
-    </div>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-  <ion-list>
-    @for (i of generateRange(0, chapterVerses); track $index) {
-    <ion-item (click)="selectVerse(i)">{{i}}</ion-item>
-    }
-  </ion-list>
-</ion-content>
-
-} @else {
-
-  <!-- VERSE RANGE SELECTOR -->
-<ion-header [translucent]="true" mode="ios">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="selectedVerse = 0">
-        <ion-icon name="arrow-back" color="dark"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <ion-title>Rango:</ion-title>
-
-    <ion-buttons slot="end">
-      <ion-button (click)="chooseVerse()">
-        Saltar
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-
-  <ion-toolbar>
-    <div class="badgeLayout">
-      <ion-badge>{{selectedBook.name}} {{selectedChapter}}:{{selectedVerse}}</ion-badge>
-    </div>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-  <ion-list>
-    @for (i of generateRange(selectedVerse, chapterVerses); track $index) {
-    <ion-item (click)="selectRange(i)">{{i}}</ion-item>
-    }
-  </ion-list>
-</ion-content>
-}
-}
+  }
 }
