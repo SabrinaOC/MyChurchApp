@@ -1,4 +1,11 @@
 {
+  "name": "My Church",
+  "short_name": "MyChurch",
+  "theme_color": "#b26123",
+  "background_color": "#29333F",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
   "icons": [
     {
       "src": "assets/icons/icon-48.webp",

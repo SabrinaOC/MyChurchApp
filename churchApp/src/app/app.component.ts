@@ -8,6 +8,8 @@ import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { Router } from '@angular/router';
 import { Book } from './services/api/models';
 import { App as CapacitorApp } from '@capacitor/app'
+import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -37,8 +39,11 @@ export class AppComponent {
     public core: CoreProvider,
     private alrtCtrl: AlertController,
     private cdRef: ChangeDetectorRef,
-    public router: Router
+    public router: Router,
+    private swUpdate: SwUpdate
   ) {
+    this.checkForANewVersion();
+
     this.initBackButton();
 
     this.core.api.book.getAllBooks().subscribe({
@@ -78,6 +83,25 @@ export class AppComponent {
     this.core.isAuthUser = localStorage.getItem('USER_CREDENTIALS') ? true : false;
 
     this.core.bible.lastChapterRead = localStorage.getItem('lastChapterRead') || "Génesis 1";
+  }
+
+  checkForANewVersion() {
+    if (this.swUpdate.isEnabled) {
+      this.swUpdate.versionUpdates
+        .pipe(filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'))
+        .subscribe(async () => {
+          const toast = await this.core.toastCtrl.create({
+            message: 'Hay una nueva versión disponible.',
+            buttons: [
+              {
+                text: 'Actualizar',
+                handler: () => document.location.reload()
+              }
+            ]
+          });
+          await toast.present();
+        });
+    }
   }
 
   initBackButton() {
