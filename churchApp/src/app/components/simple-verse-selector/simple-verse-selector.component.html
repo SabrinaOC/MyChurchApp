@@ -1,27 +1,58 @@
 @if (!selectedBook) {
   <!-- BOOK SELECTOR -->
-<ion-header translucent="true" mode="ios">
-  <ion-toolbar>
-    <ion-title>Libro:</ion-title>
-  </ion-toolbar>
-  <ion-toolbar>
-    <ion-searchbar class="ion-align-self-center" mode="ios" show-clear-button="always" clear-icon="close-outline" animated="true" placeholder="Buscar libro..."
-                    [color]="core.settings.theme === 'light' ? 'dark' : 'dark'"
-                    [(ngModel)]="searchTerm" (ionInput)="filterOptions()"></ion-searchbar>
-  </ion-toolbar>
-</ion-header>
+  <ion-header translucent="true" mode="ios">
+    <ion-toolbar>
+      <ion-title>Libro:</ion-title>
+    </ion-toolbar>
+    <ion-toolbar>
+      <ion-searchbar class="ion-align-self-center" mode="ios" show-clear-button="always" clear-icon="close-outline" animated="true" placeholder="Buscar libro..."
+                      [color]="core.settings.theme === 'light' ? 'dark' : 'dark'"
+                      [(ngModel)]="searchTerm" (ionInput)="filterOptions()"></ion-searchbar>
+    </ion-toolbar>
+  </ion-header>
 
-<ion-content>
-  @if (filteredBooks.length) {
-    <ion-list>
-      @for (book of filteredBooks; track book) {
-      <ion-item (click)="selectBook(book)">
-        {{book.name}}
-      </ion-item>
-      }
-    </ion-list>
-  }
-</ion-content>
+  <ion-content>
+    @if (oldTestamentBooks.length || newTestamentBooks.length) {
+
+      <div class="sticky-toolbar">
+        <ion-toolbar color="primary" mode="ios">
+          <ion-row>
+            <ion-col size="6" style="padding: 0;">
+              <ion-title class="ion-text-center" [color]="core.settings.theme === 'light' ? 'dark' : 'dark'" style="font-size: 14px; padding: 0;">
+                Antiguo Testamento
+              </ion-title>
+            </ion-col>
+            <ion-col size="6" style="padding: 0;">
+              <ion-title class="ion-text-center" [color]="core.settings.theme === 'light' ? 'dark' : 'dark'" style="font-size: 14px; padding: 0;">
+                Nuevo Testamento
+              </ion-title>
+            </ion-col>
+          </ion-row>
+        </ion-toolbar>
+      </div>
+
+      <ion-row>
+        <ion-col size="6">
+          <ion-list>
+            @for (book of oldTestamentBooks; track book) {
+            <ion-item (click)="selectBook(book)" class="ion-no-padding" style="font-size: 16px; padding-left: 5px;">
+              {{book.name}}
+            </ion-item>
+            }
+          </ion-list>
+        </ion-col>
+        <ion-col size="6">
+          <ion-list>
+            @for (book of newTestamentBooks; track book) {
+            <ion-item (click)="selectBook(book)" class="ion-no-padding" style="font-size: 16px; padding-right: 6px;">
+              <span style="width: 100%;">{{book.name}}</span>
+            </ion-item>
+            }
+          </ion-list>
+        </ion-col>
+      </ion-row>
+    }
+  </ion-content>
 
 } @else {
 
