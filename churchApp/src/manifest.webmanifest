@@ -1,7 +1,7 @@
 {
   "name": "My Church",
   "short_name": "MyChurch",
-  "theme_color": "#b26123",
+  "theme_color": "#29333f",
   "background_color": "#29333F",
   "display": "standalone",
   "scope": "./",
