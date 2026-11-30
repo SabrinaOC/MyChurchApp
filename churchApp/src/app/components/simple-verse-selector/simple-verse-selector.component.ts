@@ -14,7 +14,12 @@ export class SimpleVerseSelectorComponent {
   @Input() public justChapter: boolean = false;
   @Input() public justVerse: boolean = false;
   
-  filteredBooks: Book[] = [...this.core.bookList]; // Filtered list
+  private allOldTestament: Book[] = [];
+  private allNewTestament: Book[] = [];
+
+  oldTestamentBooks: Book[] = [];
+  newTestamentBooks: Book[] = [];
+
   searchTerm: string = '';
   selectedBook: Book | undefined;
 
@@ -27,11 +32,25 @@ export class SimpleVerseSelectorComponent {
 
   @Output() public verse: EventEmitter<any> = new EventEmitter();
 
-  constructor(public core: CoreProvider, private popoverCtrl: PopoverController) { }
+  constructor(public core: CoreProvider, private popoverCtrl: PopoverController) {
+    const ntStartIndex = this.core.bookList.findIndex(b => this.core.normalizeText(b.name!) === 'mateo');
+
+    this.allOldTestament = this.core.bookList.slice(0, ntStartIndex);
+    this.allNewTestament = this.core.bookList.slice(ntStartIndex);
+
+    this.oldTestamentBooks = [...this.allOldTestament];
+    this.newTestamentBooks = [...this.allNewTestament];
+  }
 
   filterOptions() {
-    this.filteredBooks = this.core.bookList.filter(book =>
-      this.core.normalizeText(book.name!).includes(this.core.normalizeText(this.searchTerm))
+    const term = this.core.normalizeText(this.searchTerm);
+
+    this.oldTestamentBooks = this.allOldTestament.filter(book =>
+      this.core.normalizeText(book.name!).includes(term)
+    );
+
+    this.newTestamentBooks = this.allNewTestament.filter(book =>
+      this.core.normalizeText(book.name!).includes(term)
     );
   }
 

@@ -10,7 +10,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="background-overlay"
+<ion-content class="background-overlay contentNormalPadding"
   [fullscreen]="true"
   [style.--background]="'url(' + msgSelected.image + ') no-repeat center center / cover'"
 >
@@ -30,16 +30,6 @@
             >{{msgSelected.book!.name}}</span
           >
         </ion-badge>
-
-        @if (core.isAuthUser) {
-        <ion-icon
-          slot="end"
-          name="pencil-outline"
-          size="small"
-          color="primary"
-          (click)="editMessage(msgSelected, $event)"
-        ></ion-icon>
-        }
       </div>
 
       <ion-card-title color="dark" class="boldText"
@@ -57,7 +47,7 @@
       <ion-row id="iconCenteredLayout" class="ion-margin-top">
         <div style="z-index: 999">
           <ion-button class="ion-margin-end" fill="clear" (click)="backward()" [disabled]="!isPlaying">
-            <ion-icon src="./../../../assets/icons/backward_30.svg"
+            <ion-icon class="backAndForDurationBtn" src="./../../../assets/icons/backward_30.svg"
             ></ion-icon>
           </ion-button>
 
@@ -84,8 +74,7 @@
             (click)="forward()"
             [disabled]="!isPlaying"
           >
-            <ion-icon
-              src="./../../../assets/icons/forward_30.svg"
+            <ion-icon class="backAndForDurationBtn" src="./../../../assets/icons/forward_30.svg"
             ></ion-icon>
           </ion-button>
         </div>
@@ -119,34 +108,37 @@
 
       <ion-row class="ion-justify-content-between">
         @if (playingRate === 1) {
-            <ion-icon button (click)="playbackRate(1.5)"
+            <ion-icon button (click)="playbackRate(1.5)" style="font-size: 25px;"
               src="./../../../assets/icons/speed_1_0x.svg" 
             ></ion-icon>
         } @else if (playingRate === 1.5) {
-            <ion-icon button (click)="playbackRate(1)" 
+            <ion-icon button (click)="playbackRate(1)" style="font-size: 25px;"
               src="./../../../assets/icons/speed_1_5x.svg"
             ></ion-icon>
         }
         
         <div style="display: flex; align-items: center; margin-bottom: 8px;">
+          @if (core.isAuthUser) {
+            <ion-icon name="create-outline" color="primary" style="margin-right: 10px; font-size: 23px;"
+              (click)="editMessage(msgSelected, $event)"></ion-icon>
+          }
+
           <ion-icon button (click)="this.core.audio.toggleFavourite(msgSelected.id)"
             [name]="core.audio.favouriteMessages.has(msgSelected.id) ? 'heart' : 'heart-outline'"
-            style="font-size: 22px; margin-right: 10px;" color="primary"
-          ></ion-icon>
-          <ion-icon button (click)="shareMessage($event)"
-            name="share-social-outline"
-            style="font-size: 18px;"
-          ></ion-icon>
+            style="font-size: 23px; margin-right: 10px;" color="primary"></ion-icon>
+
+          <ion-icon button name="share-social-outline" style="font-size: 20px;" (click)="shareMessage($event)"></ion-icon>
         </div>
       </ion-row>
       
     </ion-card-content>
     }
   </ion-card>
+
   <div style="margin: 5px 20px;">
     @if (msgSelected.questions) {
     <h2 class="boldText" style="margin-top: 30px">Mensaje:</h2>
-     <div class="markdown-content" [innerHTML]="htmlContent"></div>
+      <div class="markdown-content" [innerHTML]="htmlContent"></div>
     } @if (verses && verses.length) {
     <h2 class="boldText">Versículos:</h2>
   

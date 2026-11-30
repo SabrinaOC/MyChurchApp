@@ -310,7 +310,7 @@ export class AddMessagePage implements OnInit {
     const popover = await this.core.popoverCtrl.create({
       component: SimpleVerseSelectorComponent,
       translucent: true,
-      cssClass: 'verse-selector-popover',
+      cssClass: ['verse-selector-popover', 'transparentPopover'],
       componentProps: {justBook: true}
     });
   
@@ -329,7 +329,7 @@ export class AddMessagePage implements OnInit {
     const popover = await this.core.popoverCtrl.create({
       component: SimpleVerseSelectorComponent,
       translucent: true,
-      cssClass: 'verse-selector-popover',
+      cssClass: ['verse-selector-popover', 'transparentPopover'],
     });
   
     await popover.present();

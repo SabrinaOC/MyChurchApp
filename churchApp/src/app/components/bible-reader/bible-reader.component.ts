@@ -151,7 +151,7 @@ export class BibleReaderComponent implements AfterViewInit, OnInit, OnDestroy, V
     const popover = await this.core.popoverCtrl.create({
       component: SimpleVerseSelectorComponent,
       translucent: true,
-      cssClass: 'verse-selector-popover',
+      cssClass: ['verse-selector-popover', 'transparentPopover'],
       event: e,
       alignment: 'center',
       side: 'top',

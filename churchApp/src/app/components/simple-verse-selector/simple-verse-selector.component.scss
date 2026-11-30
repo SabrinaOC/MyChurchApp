@@ -1,5 +1,6 @@
 ion-content {
     --padding-bottom: 0px;
+    --background: #29333F;
 }
 
 .badgeLayout {
@@ -7,7 +8,7 @@ ion-content {
     margin-bottom: 10px;
     display: flex;
     justify-content: center;
-    
+
     ion-badge {
         color: white;
         font-size: 20px;
@@ -17,14 +18,34 @@ ion-content {
     }
 }
 
-ion-toolbar {
-    background: #1E2631;
+ion-header {
+    --background: rgba($color: #1E2631, $alpha: 0.4);
+    backdrop-filter: blur(10px);
 }
-// ion-toolbar {
-//     // background: #1E2631;
-//     --background: var(--ion-color-dark);
-// }
 
-// ion-title {
-//     color: var(--ion-color-light);
-// }
+ion-title {
+    font-size: 20px;
+}
+
+ion-item {
+    --background: #29333F;
+}
+
+.sticky-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.numericCol {
+    background: rgba(236, 144, 82, 0.65);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 5px;
+
+    border-radius: 20px;
+    height: 50px;
+    text-align: center;
+    align-content: center;
+    cursor: pointer;
+}
