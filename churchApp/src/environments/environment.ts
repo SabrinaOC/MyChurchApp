@@ -4,7 +4,8 @@
 
 export const environment = {
   production: false,
-
+  version: "1.0.1",
+  
   // url: 'http://localhost:3000',
   url: 'https://sabriojea-mychurch-api.k8s.arsahosting.net',
 

@@ -7,9 +7,9 @@ import { CoreProvider } from './services/core';
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { Router } from '@angular/router';
 import { Book } from './services/api/models';
-import { App as CapacitorApp } from '@capacitor/app'
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter } from 'rxjs';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-root',
@@ -76,9 +76,13 @@ export class AppComponent {
 
     this.core.settings.loadSettings();
 
-    App.getInfo().then(res => {
-      this.version = res.version
-    })
+    if (Capacitor.isNativePlatform()) {
+      App.getInfo().then(res => {
+        this.version = res.version;
+      });
+    } else {
+      this.version = environment.version;
+    }
 
     this.core.isAuthUser = localStorage.getItem('USER_CREDENTIALS') ? true : false;
 
@@ -126,7 +130,7 @@ export class AppComponent {
                 text: "Sí",
                 role: 'confirm',
                 handler: () => {
-                  CapacitorApp.exitApp();
+                  App.exitApp();
                 }
               },
             ]
