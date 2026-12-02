@@ -1,6 +1,6 @@
 @if (!selectedBook) {
   <!-- BOOK SELECTOR -->
-  <ion-header translucent="true" mode="ios">
+  <ion-header mode="ios">
     <ion-toolbar>
       <ion-title>Libro:</ion-title>
     </ion-toolbar>
@@ -58,7 +58,7 @@
 
   <!-- CHAPTER SELECTOR -->
   @if (selectedChapter === 0) {
-    <ion-header [translucent]="true" mode="ios">
+    <ion-header mode="ios">
       <ion-toolbar>
         <ion-buttons slot="start">
           <ion-button (click)="selectedBook = undefined">
@@ -78,7 +78,7 @@
 
     <ion-content>
       <ion-list class="ion-justify-content-center">
-        <ion-row style="margin-left: 6px;">
+        <ion-row class="versesRow">
           @for (i of generateRange(0, chapters); track $index) {
             <ion-col size="2" sizeLg="1" class="numericCol"
               (click)="selectChapter(i)">
@@ -94,7 +94,7 @@
     @if (selectedVerse === 0) {
 
       <!-- VERSE SELECTOR -->
-      <ion-header [translucent]="true" mode="ios">
+      <ion-header mode="ios">
         <ion-toolbar>
           <ion-buttons slot="start">
             <ion-button (click)="selectedChapter = 0">
@@ -122,7 +122,7 @@
 
       <ion-content>
         <ion-list class="ion-justify-content-center">
-          <ion-row style="margin-left: 6px;">
+          <ion-row class="versesRow">
             @for (i of generateRange(0, chapterVerses); track $index) {
               <ion-col size="2" sizeLg="1" class="numericCol"
               (click)="selectVerse(i)">
@@ -136,7 +136,7 @@
     } @else {
 
       <!-- VERSE RANGE SELECTOR -->
-      <ion-header [translucent]="true" mode="ios">
+      <ion-header mode="ios">
         <ion-toolbar>
           <ion-buttons slot="start">
             <ion-button (click)="selectedVerse = 0">
@@ -162,7 +162,7 @@
 
       <ion-content>
         <ion-list class="ion-justify-content-center">
-          <ion-row style="margin-left: 6px;">
+          <ion-row class="versesRow">
             @for (i of generateRange(selectedVerse, chapterVerses); track $index) {
               <ion-col size="2" sizeLg="1" class="numericCol" (click)="selectRange(i)">
                 <span>{{i}}</span>

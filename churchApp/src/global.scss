@@ -156,12 +156,6 @@ ion-infinite-scroll-content {
     }
 }
 
-ion-popover ion-header ion-toolbar {
-    --background: rgba(30, 38, 49, 0.4);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
 ion-searchbar .searchbar-clear-icon {
     color: black !important;
 }
@@ -185,11 +179,12 @@ body.light-theme {
 
 .verse-selector-popover {
     --width: 80vw;
-    --height: 80vh;
+    --height: 76vh;
     bottom: 0;
-
+    --background: #29333F;
+    
     &::part(content) {
-        --background: #1E2631;
+        background: #29333F;
         border-radius: 20px;
     }
 }
@@ -202,6 +197,10 @@ body.light-theme {
     .versesPopover {
         --width: 60vw;
         --height: 50dvh;
+    }
+
+    .verse-selector-popover {
+        --width: 450px;
     }
 }
 
