@@ -12,7 +12,7 @@
         <p [class]="core.settings.bibleFont === 'sans-serif' ? 'bibleSimpleText' : 'bibleAestheticText'" [innerHTML]="getBibleText()"></p>
       </ion-item>
 
-      <h4 (click)="readChapter()" style="text-align: center; margin-top: -5px; margin-bottom: 15px; color: var(--ion-color-primary);">Leer capítulo</h4>
+      <h4 (click)="readChapter()" id="readChapter">Leer capítulo</h4>
     </ion-list>
 
     <!-- <ion-button (click)="readChapter()" style="position: fixed; bottom: 10px; left: 0; right: 0; width: 45%; margin: auto;">Leer capítulo</ion-button> -->

@@ -51,20 +51,12 @@
             ></ion-icon>
           </ion-button>
 
-          <ion-button size="large" shape="round" (click)="togglePlay()">
+          <ion-button size="large" shape="round" (click)="togglePlay()" id="playButton">
             @if (isLoading) {
-            <ion-spinner
-              slot="icon-only"
-              name="lines-small"
-              style="color: white"
-            ></ion-spinner>
+              <ion-spinner slot="icon-only" name="lines-small" ></ion-spinner>
             } @else {
-            <ion-icon
-              slot="icon-only"
-              [name]="isPlaying && core.audio.selectedMessage?.id === msgSelected.id ? 'pause' : 'play'"
-              style="color: white"
-            >
-            </ion-icon>
+              <ion-icon slot="icon-only" [name]="isPlaying && core.audio.selectedMessage?.id === msgSelected.id ? 'pause' : 'play'">
+              </ion-icon>
             }
           </ion-button>
 

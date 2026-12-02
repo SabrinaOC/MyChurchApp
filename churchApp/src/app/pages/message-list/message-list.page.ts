@@ -39,7 +39,7 @@ export class MessageListPage implements OnInit, OnDestroy, AfterViewInit {
   duration: number = 0;
   isLoading: boolean = false;
 
-  limit: number = 10;
+  limit: number = 50;
   offset: number = 0;
   hasMoreData: boolean = true;
 

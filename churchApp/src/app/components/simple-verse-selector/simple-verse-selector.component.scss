@@ -1,4 +1,12 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #29333F;
+}
+
 ion-content {
+    flex: 1;
     --padding-bottom: 0px;
     --background: #29333F;
 }
@@ -18,13 +26,19 @@ ion-content {
     }
 }
 
-ion-header {
-    --background: rgba($color: #1E2631, $alpha: 0.4);
-    backdrop-filter: blur(10px);
+ion-toolbar {
+    --background: #1E2631;
+    --opacity: 1;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 ion-title {
     font-size: 20px;
+}
+
+ion-list {
+    background: transparent;
 }
 
 ion-item {
@@ -48,4 +62,13 @@ ion-item {
     text-align: center;
     align-content: center;
     cursor: pointer;
+}
+
+.versesRow {
+    margin-left: 6px;
+}
+
+.ios .versesRow {
+    margin-top: 6px;
+    margin-bottom: 6px;
 }
