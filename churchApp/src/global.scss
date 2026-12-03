@@ -58,6 +58,13 @@ ion-content {
     // --ion-background-color: linear-gradient(28deg, rgb(101, 102, 104) 0%, rgba(37, 61, 92, 1) 100%) !important;
 }
 
+// Increase IOS standalone padding top to ion-header
+@media (display-mode: standalone) {
+    html.ios ion-header ion-toolbar:first-of-type {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+    }
+}
+
 ion-tab-bar {
     position: absolute;
     bottom: 0;
