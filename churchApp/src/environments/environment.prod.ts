@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   url: "https://sabriojea-mychurch-api.k8s.arsahosting.net",
-  version: "1.0.1",
+  version: "1.0.2",
 
   firebaseConfig: {
     apiKey: "AIzaSyA7nq8Ns2qE_GPLR7MP5DAj4H5lLBcnBf0",
