@@ -187,17 +187,24 @@ body.light-theme {
 .verse-selector-popover {
     --width: 80vw;
     --height: 76vh;
-    bottom: 0;
     --background: #29333F;
     
     &::part(content) {
         background: #29333F;
-        border-radius: 20px;
+        border-radius: 12px;
     }
 }
 
 .versesPopover {
     --height: 45dvh;
+    --background: #29333F;
+
+    &::part(content) {
+        max-width: 90vw;
+        max-height: 80vh;
+        background: #29333F;
+        border-radius: 12px;
+    }
 }
 
 @media (width > 600px) {
@@ -244,13 +251,6 @@ body.light-theme {
 .bibleSimpleText {
     font-family: "NotoSans";
     line-height: 35px;
-}
-
-
-.versesPopover::part(content) {
-    max-width: 90vw;
-    max-height: 80vh;
-    border-radius: 12px;
 }
 
 .hidden {
