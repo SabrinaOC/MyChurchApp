@@ -77,16 +77,13 @@
     </ion-header>
 
     <ion-content>
-      <ion-list class="ion-justify-content-center">
-        <ion-row class="versesRow">
-          @for (i of generateRange(0, chapters); track $index) {
-            <ion-col size="2" sizeLg="1" class="numericCol"
-              (click)="selectChapter(i)">
-              <span>{{i}}</span>
-            </ion-col>
-          }
-        </ion-row>
-      </ion-list>
+      <div class="versesGrid">
+        @for (i of generateRange(0, chapters); track $index) {
+          <div class="numericCol" (click)="selectChapter(i)">
+            <span>{{i}}</span>
+          </div>
+        }
+      </div>
     </ion-content>
 
   } @else {
@@ -121,16 +118,13 @@
       </ion-header>
 
       <ion-content>
-        <ion-list class="ion-justify-content-center">
-          <ion-row class="versesRow">
-            @for (i of generateRange(0, chapterVerses); track $index) {
-              <ion-col size="2" sizeLg="1" class="numericCol"
-              (click)="selectVerse(i)">
-                <span>{{i}}</span>
-              </ion-col>
-            }
-          </ion-row>
-        </ion-list>
+        <div class="versesGrid">
+          @for (i of generateRange(0, chapterVerses); track $index) {
+            <div class="numericCol" (click)="selectVerse(i)">
+              <span>{{i}}</span>
+            </div>
+          }
+        </div>
       </ion-content>
 
     } @else {
@@ -161,15 +155,13 @@
       </ion-header>
 
       <ion-content>
-        <ion-list class="ion-justify-content-center">
-          <ion-row class="versesRow">
-            @for (i of generateRange(selectedVerse, chapterVerses); track $index) {
-              <ion-col size="2" sizeLg="1" class="numericCol" (click)="selectRange(i)">
-                <span>{{i}}</span>
-              </ion-col>
-            }
-          </ion-row>
-        </ion-list>
+        <div class="versesGrid">
+          @for (i of generateRange(selectedVerse, chapterVerses); track $index) {
+            <div class="numericCol" (click)="selectRange(i)">
+              <span>{{i}}</span>
+            </div>
+          }
+        </div>
       </ion-content>
     }
   }
